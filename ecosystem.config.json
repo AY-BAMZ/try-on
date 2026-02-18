@@ -1,0 +1,29 @@
+{
+  "apps": [
+    {
+      "name": "try-it-on-api",
+      "cwd": "/home/ubuntu/try-it-on/backend",
+      "interpreter": "/home/ubuntu/try-it-on/backend/venv/bin/python",
+      "script": "-m",
+      "args": "gunicorn -c gunicorn.conf.py main:app",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "USE_CELERY": "false"
+      },
+      "max_restarts": 3,
+      "restart_delay": 5000
+    },
+    {
+      "name": "try-it-on-worker",
+      "cwd": "/home/ubuntu/try-it-on/backend",
+      "interpreter": "/home/ubuntu/try-it-on/backend/venv/bin/python",
+      "script": "-m",
+      "args": "celery -A tasks.worker worker --loglevel=info --concurrency=1",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "max_restarts": 3,
+      "restart_delay": 5000
+    }
+  ]
+}

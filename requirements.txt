@@ -1,0 +1,39 @@
+# ── Core framework ────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+gunicorn==23.0.0
+python-multipart==0.0.18
+
+# ── Async task queue ──────────────────────────────
+celery[redis]==5.4.0
+redis==5.2.1
+
+# ── ML / Diffusion ───────────────────────────────
+diffusers==0.31.0
+transformers==4.47.1
+accelerate==1.2.1
+safetensors==0.4.5
+huggingface_hub==0.27.0
+
+# ── Image processing ─────────────────────────────
+Pillow==11.1.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+scipy==1.14.1
+
+# ── Pose estimation (DWPose ONNX) ────────────────
+onnxruntime-gpu==1.20.1
+
+# ── Segmentation / Parsing ───────────────────────
+kornia==0.7.4
+einops==0.8.0
+segment-anything @ git+https://github.com/facebookresearch/segment-anything.git
+groundingdino-py==0.4.0
+
+# ── AWS S3 ───────────────────────────────────────
+boto3==1.35.86
+
+# ── Misc ─────────────────────────────────────────
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
